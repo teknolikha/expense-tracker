@@ -10,7 +10,7 @@ npm run dev
 Open http://localhost:3000. Without `DATABASE_URL`, it uses a local test database in `.pglite/`.
 
 ## Live site (Vercel)
-Project `family-expense` on the TEKNOLIKHA team, at https://family-expense-teknolikha.vercel.app.
+Project `family-expense` on the TEKNOLIKHA team, at https://family-expense-topaz.vercel.app.
 Environment variables: `DATABASE_URL` (added when Neon is connected), `SESSION_SECRET`, `SETUP_CODE`.
 
 ## Install on phones (fastest)

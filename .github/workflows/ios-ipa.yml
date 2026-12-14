@@ -1,0 +1,32 @@
+# Builds an UNSIGNED iPhone app (.ipa) on a GitHub Mac when the app shell changes, or by hand from the Actions tab.
+# An unsigned IPA must be signed before it installs on an iPhone: use a sideloading tool
+# (e.g. Sideloadly with a free Apple ID; re-install every 7 days) or an Apple Developer account.
+name: Build iOS IPA (unsigned)
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "capacitor.config.json", "package.json", ".github/workflows/ios-ipa.yml"]
+  workflow_dispatch:
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Build app
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr family-expense-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: family-expense-ipa
+          path: family-expense-unsigned.ipa

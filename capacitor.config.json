@@ -3,7 +3,7 @@
   "appName": "Family Expense",
   "webDir": "cap-www",
   "server": {
-    "url": "https://family-expense-teknolikha.vercel.app",
+    "url": "https://family-expense-topaz.vercel.app",
     "cleartext": false,
     "errorPath": "index.html"
   },
