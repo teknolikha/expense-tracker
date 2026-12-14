@@ -1,0 +1,12 @@
+{
+  "appId": "com.family.expense",
+  "appName": "Family Expense",
+  "webDir": "cap-www",
+  "server": {
+    "url": "https://family-expense-teknolikha.vercel.app",
+    "cleartext": false,
+    "errorPath": "index.html"
+  },
+  "android": { "backgroundColor": "#f4f2ee" },
+  "ios": { "backgroundColor": "#f4f2ee", "contentInset": "always" }
+}
