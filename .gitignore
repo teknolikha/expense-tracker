@@ -9,3 +9,4 @@ ios/App/CapApp-SPM/symlinks
 android/.gradle
 android/local.properties
 .vercel
+release/
